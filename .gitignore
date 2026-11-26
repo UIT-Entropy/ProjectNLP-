@@ -1,0 +1,46 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runs and generated inference artifacts remain on disk.
+logs/*
+!logs/.gitkeep
+runs/
+baseline/outputs/*
+!baseline/outputs/.gitkeep
+baseline_context/outputs/*
+!baseline_context/outputs/.gitkeep
+
+# Personal editor state
+*.code-workspace
+.vscode/
+/.scope_deps/
+
+# Dataset and sample-level artifacts stay in the local workspace.
+/archive/
+/data/raw_data/*
+!/data/raw_data/README.md
+!/data/raw_data/snapshot_v8.json
+/data/reasoning_data/*
+!/data/reasoning_data/plan.md
+/data_curation/outputs/
+/data_curation/organizer_reply.txt
+/data_curation/decisions.json
+/data_curation/TASK_C_GUIDELINE_CALIBRATION.md
+/data_curation/GUIDELINE_AUDIT.md
+/results/
+/results.csv
+/analysis/
+/experiments/
+/DEEPSEEK_VAL_50*.md
+/BENCHMARK.md
+/PROMPT_SURVEY.md
+/TEACHER_ERROR_ANALYSIS.md
+
+# Local credentials (never commit)
+.env
+.env.*
+!.env.example

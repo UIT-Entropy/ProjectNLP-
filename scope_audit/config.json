@@ -1,0 +1,18 @@
+{
+  "folds": 3,
+  "seed": 42,
+  "models": ["roberta", "deberta"],
+  "epochs": 3,
+  "batch_size": 4,
+  "gradient_accumulation": 4,
+  "learning_rate": 0.00002,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "max_length": 512,
+  "title_tokens": 64,
+  "description_tokens": 96,
+  "comment_overlap": 64,
+  "alternative_probability": 0.8,
+  "epoch_disagreement_fraction": 0.8,
+  "cleanlab": false
+}

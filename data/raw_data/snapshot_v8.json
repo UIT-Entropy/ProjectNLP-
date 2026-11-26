@@ -1,0 +1,15 @@
+{
+  "source": "https://www.kaggle.com/datasets/quands/projectnlp",
+  "release": "v8 (as named in dataset files)",
+  "sha256": {
+    "StereoQueerEval_EN_test.tsv": "9c3f8340d2809a1e91dea4699dea754f226d699b5c61a6192f001ae28717b67d",
+    "StereoQueerEval_EN_train.tsv": "931c53b53159a81ebea4a06d56d8f6fd35be79a5d9f710b1bc742dd1105bc864",
+    "StereoQueerEval_EN_val.tsv": "7364af5d45dd6d05d69e77be8849ca1df9d8ceca39db7a385ac22504beb2fc72",
+    "StereoQueerEval_IT_test.tsv": "973271bc8650a3245fb12e4af831b63a902bea855711b1494492142443a321eb",
+    "StereoQueerEval_IT_train.tsv": "621ec9de44bc65104df24fb1f861d4212e27bfe0ed1458992cf1c0395eb1b1e0",
+    "StereoQueerEval_IT_val.tsv": "a35504b0d7a125aca4042b9ca1418544c83fbed46b9da2b93f0fabbacc9b09f6",
+    "StereoQueerEval_NL_test.tsv": "a02411795dc940a07657c72fb65ed30810858a27212360fdbc8b982628099208",
+    "StereoQueerEval_NL_train.tsv": "511e0ff2d4f3645989b186a7417c677b0e37a168d75f3927a508bb911afb1145",
+    "StereoQueerEval_NL_val.tsv": "d88b91be07437ff80e80088fe9fa6608911e06e42f4de400187d74e64629ec3a"
+  }
+}

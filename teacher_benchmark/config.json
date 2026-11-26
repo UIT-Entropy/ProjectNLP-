@@ -1,0 +1,14 @@
+{
+  "protocol": "stereoqueereval_unified_v2_identity",
+  "region": "ap-southeast-2",
+  "split": "test",
+  "data": "archive",
+  "filter": "stereotype=yes and hateful",
+  "modes": ["direct", "cot"],
+  "temperature": 0.0,
+  "max_output_tokens": 4096,
+  "internal_reasoning": "provider default; output mode does not imply internal thinking disabled",
+  "identity_macro_primary": "fixed_9",
+  "lora": "external predictions only; do not substitute a pretrained Qwen model",
+  "development_status": "exploratory: legacy test predictions and errors have already been observed"
+}

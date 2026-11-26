@@ -1,0 +1,28 @@
+TASK C LABEL GUIDELINE
+
+Given a hateful comment, use only the comment, video title, and description to identify the scope of the attack and the LGBTQIA+ identities it targets. Use the video context to resolve references and interpret the attack.
+
+Scope
+- individual: The attack targets a specific person or a set of identifiable people.
+- group: The attack targets an identity group or its members in general. Directly addressing a person can still be a group attack if the condemnation extends to the group.
+- If both occur, choose the scope of the principal attack. Consider who is included in the hostile claim, not how many people are mentioned.
+- If the comment endorses or rejects a decision, determine whether its stance applies to that specific case or to a broader claim about a group.
+
+Identity codes
+- l: lesbian, typically women with a lesbian identity or described as such.
+- g: gay, commonly gay men. Broader uses of “gay” depend on context.
+- b: bisexual, involving attraction to more than one gender.
+- t: transgender, with a gender identity different from sex assigned at birth.
+- q: queer or questioning one's sexual orientation or gender identity.
+- i: intersex, involving variations in sex characteristics.
+- a: asexual, involving little or no sexual attraction.
+- nb: non-binary, with a gender identity not exclusively man or woman.
+- lgbtqia+: the LGBTQIA+ community broadly.
+
+Identity selection
+- Include every identity that the attack can reasonably be read as targeting. An identity can be named, resolved from context, attributed by the writer, or implicated by what the attack claims or denies.
+- Interpret ambiguous terms in the original language and in context. For each code, identify how the hostile claim applies to that identity. Mentions, quotations, contrasts, and video topics alone do not establish a target.
+- Include multiple codes when the attack singles out several identities or when a generalization or denial applies to several of them. Keep sexual orientation, gender identity, and sex characteristics distinct. Selecting one code is not grounds for adding a related code.
+- Use lgbtqia+ for a community-level attack or a harmful implication that extends beyond the specific identity to the broader community. Keep a specific code alongside it when that identity is also singled out. A group attack can target just one identity.
+
+Assign one scope and a nonempty set of identity codes. Treat identities as a set. When reviewing a sample, record any ambiguity that changes a label.

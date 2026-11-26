@@ -1,0 +1,56 @@
+{
+  "n": 396,
+  "by_language": {
+    "en": 107,
+    "it": 119,
+    "nl": 170
+  },
+  "input_tokens_proxy": 522289,
+  "input_tokens_upper_proxy": 1900690,
+  "assumed_output_tokens_per_row": 256,
+  "max_output_tokens": 512,
+  "token_count_method": "character/3 heuristic + 64 overhead; install tiktoken for a closer proxy",
+  "price_verified_on": "2026-10-18",
+  "model_costs": {
+    "claude-sonnet-4-6": {
+      "provider": "anthropic",
+      "input_tokens_proxy": 522289,
+      "token_count_method": "character/3 heuristic + 64 overhead; not a Claude tokenizer count",
+      "expected_standard_usd": 3.087507,
+      "conservative_reservation_usd": 8.74335
+    },
+    "claude-haiku-4-5-20251001": {
+      "provider": "anthropic",
+      "input_tokens_proxy": 522289,
+      "token_count_method": "character/3 heuristic + 64 overhead; not a Claude tokenizer count",
+      "expected_standard_usd": 1.029169,
+      "conservative_reservation_usd": 2.91445
+    },
+    "gpt-5.4-mini-2026-03-17": {
+      "provider": "openai",
+      "input_tokens_proxy": 522289,
+      "token_count_method": "character/3 heuristic + 64 overhead; install tiktoken for a closer proxy",
+      "expected_standard_usd": 0.84790875,
+      "conservative_reservation_usd": 2.3379015
+    },
+    "gpt-5.4-2026-03-05": {
+      "provider": "openai",
+      "input_tokens_proxy": 522289,
+      "token_count_method": "character/3 heuristic + 64 overhead; install tiktoken for a closer proxy",
+      "expected_standard_usd": 2.8263625,
+      "conservative_reservation_usd": 7.793005
+    },
+    "gpt-5.5": {
+      "provider": "openai",
+      "input_tokens_proxy": 522289,
+      "token_count_method": "character/3 heuristic + 64 overhead; install tiktoken for a closer proxy",
+      "expected_standard_usd": 5.652725,
+      "conservative_reservation_usd": 15.58601
+    }
+  },
+  "notes": [
+    "Not a billing quote; framing/schema token accounting is approximate.",
+    "No cached discount, retries, tools, tax or currency conversion assumed.",
+    "Models are cost candidates, not a quality ranking for this dataset."
+  ]
+}

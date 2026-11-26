@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=scope_fixes
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
+#SBATCH --account=uit
+#SBATCH --partition=normal
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=48G
+#SBATCH --time=04:00:00
+#SBATCH --gres=gpu:2g.35gb:1
+set -euo pipefail
+[[ -z "${SLURM_ARRAY_TASK_ID:-}" ]] || exit 2
+cd "${SLURM_SUBMIT_DIR:?}"
+[[ "${RUN_TAG:-}" =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
+source "/datastore/$USER/venv/bin/activate"
+export PYTHONPATH="$PWD/.scope_deps${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HOME="/datastore/$USER/models/huggingface"
+export HF_HUB_CACHE="$HF_HOME/hub"
+export HF_XET_CACHE="$HF_HOME/xet"
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+export TOKENIZERS_PARALLELISM=false
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
+RUN="runs/scope_fixes/$RUN_TAG"
+exec 8>"$RUN/.write.lock"
+flock -n 8 || exit 2
+python -B -m scope_fixes.suite run --run "$RUN"
