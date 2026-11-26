@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bedrock_bench.task_c_prompt import MODES, render
+from baseline.prompting import render
 from data_curation.rationale_protocol import prepare, template, validate, write_json
 
 
@@ -166,11 +166,9 @@ class ProtocolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render(self.data, "train-EN-group", "zero_direct")
 
-    def test_historical_modes_and_invalid_config(self):
-        for mode in MODES:
-            self.assertIn("Classify this input:", render(self.data, "test", mode, protocol="v1"))
+    def test_invalid_mode_rejected(self):
         with self.assertRaises(ValueError):
-            render(self.data, "val", "zero_direct", protocol="v1", context="comment_only")
+            render(self.data, "val", "unknown")
 
 
 if __name__ == "__main__":

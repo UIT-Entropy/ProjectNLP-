@@ -8,7 +8,7 @@ data/
   reasoning_data/    Generation plan and local reasoning outputs
 prompts/             Versioned guidelines and prompt templates
 src/                 Python modules, grouped by workflow
-scripts/             Run and submission scripts
+scripts/             Environment setup and GPU job
 docs/                Setup guides and experiment protocol
 ```
 
@@ -36,11 +36,5 @@ cd /datastore/$USER/projects/qwen_graph_builder
 source scripts/env.sh
 ```
 
-These helpers set the Python source path; they do not install dependencies or
-submit jobs. Module names and `python -m ...` commands stay the same. Slurm
-scripts set the source path automatically. See the [module map](src/README.md)
-for current workflows and historical experiments.
-
-Local `runs/`, `results/`, `archive/` and ignored historical artifacts are not
-part of the public source layout. Old runs retain their paths and fingerprints;
-resume them only with their original code checkout, not this reorganized source.
+The [baseline guide](docs/BASELINES.md) covers prompt preview, the GPU job and
+live experiment results. The [module map](src/README.md) lists the code entry points.

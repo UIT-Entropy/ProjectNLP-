@@ -97,10 +97,9 @@ Giữ raw output, log và review riêng.
 
 Xem [protocol thí nghiệm](../../docs/EXPERIMENT_PROTOCOL.md). Trainer joint và
 bước tạo auxiliary mask chưa triển khai trong workflow mới; chưa có lệnh SFT
-hay Slurm chạy ma trận. Các trainer scope lịch sử không thay thế trainer joint.
+hay Slurm chạy ma trận S0–S5.
 
 ## Phiên bản và riêng tư
 
-`generate_free.txt`/`generate_structured.txt` là v1 lịch sử. Không sửa output v1
-thành v2 rồi coi như sinh bằng prompt mới. `data/reasoning_data/` chỉ commit file
-kế hoạch này; package/prediction/review nằm local, không push repo công khai.
+Output sinh từ prompt trước đây giữ provenance riêng. Các package, prediction
+và review nằm ở local trong `data/reasoning_data/`.

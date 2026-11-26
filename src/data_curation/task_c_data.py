@@ -5,9 +5,9 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from baseline.metrics import parse_target
-from scope_audit.core import make_folds
-from scope_ensemble.core import LABELS, digest, normalize
+from baseline.metrics import SCOPES, parse_target
+from .folds import make_folds, normalize
+from .rationale_protocol import read_json, sha256
 
 TEXT_FIELDS = ("title", "description", "comment")
 FOLD_COUNT = 3
@@ -15,6 +15,8 @@ FOLD_SEED = 42
 
 
 def build(archive):
+    snapshot = archive / "snapshot_v8.json"
+    expected_hashes = read_json(snapshot)["sha256"] if snapshot.exists() else None
     rows = []
     source_sha256 = {}
     split_keys = {}
@@ -22,7 +24,9 @@ def build(archive):
     for lang in ("EN", "IT", "NL"):
         for split in ("train", "val", "test"):
             path = archive / f"StereoQueerEval_{lang}_{split}.tsv"
-            source_sha256[path.name] = digest(path)
+            source_sha256[path.name] = sha256(path)
+            if expected_hashes is not None and expected_hashes.get(path.name) != source_sha256[path.name]:
+                raise ValueError(f"Raw file differs from the pinned snapshot: {path.name}")
             with path.open(encoding="utf-8-sig", newline="") as stream:
                 for source in csv.DictReader(stream, delimiter="\t"):
                     sid = source["StereoQueerEval_id"]
@@ -37,7 +41,7 @@ def build(archive):
                         if split_keys.setdefault(key, split) != split:
                             raise ValueError(f"Cross-split context or comment overlap at {sid}")
                     rows.append(dict(id=sid, language=lang, split=split, scope=scope,
-                                     identities=sorted(codes), label=LABELS.index(scope), **fields))
+                                     identities=sorted(codes), label=SCOPES.index(scope), **fields))
 
     train = [row for row in rows if row["split"] == "train"]
     folds = {row["id"]: row for row in make_folds(train, FOLD_COUNT, FOLD_SEED)}

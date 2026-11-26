@@ -1,8 +1,7 @@
 # Thiết kế thí nghiệm phân loại đối tượng
 
-Trạng thái: kế hoạch cho vòng thí nghiệm mới, không phải báo cáo kết quả. Workflow
-prompt/generation v2 đã có; trainer joint và runner toàn ma trận chưa có. Các
-script/API lịch sử không tự chuyển sang protocol này.
+Runner baseline P0–P3 và workflow sinh rationale v2 đã có. Trainer joint S0–S5
+và baseline encoder thuộc giai đoạn tiếp theo.
 
 ## Câu chuyện và câu hỏi
 
@@ -74,25 +73,8 @@ Chạy trên Qwen7B chưa fine-tune và teacher đã chọn. Cùng guideline, ID
 failure policy; P2/P3 cùng evidence budget. Demo selection chỉ đọc train. Lưu
 rendered prompt trước inference. Comment-only bỏ context cả query và demos.
 
-Thêm encoder multilingual dự đoán cả scope và identities (ví dụ XLM-R large).
-Encoder scope-only cũ chỉ so ở scope. Graph baseline là khảo sát lịch sử; chỉ đưa
-vào bảng trực tiếp khi cùng ID, population và metric.
-
-Renderer offline (thay SAMPLE_ID bằng một ID val/test từ manifest):
-
-```powershell
-E:
-cd E:\qwen_graph_builder
-. .\scripts\env.ps1
-python -B -m bedrock_bench.task_c_prompt zero_direct SAMPLE_ID --protocol v2
-python -B -m bedrock_bench.task_c_prompt few_direct SAMPLE_ID --protocol v2
-python -B -m bedrock_bench.task_c_prompt zero_free SAMPLE_ID --protocol v2
-python -B -m bedrock_bench.task_c_prompt zero_structured SAMPLE_ID --protocol v2
-python -B -m bedrock_bench.task_c_prompt zero_structured SAMPLE_ID --protocol v2 --context comment_only
-```
-
-Chỉ render, không gọi API. `--protocol v1` tái tạo format renderer cũ. Runner
-`bedrock_bench.v2` thuộc protocol API lịch sử, khác prompt protocol v2 ở đây.
+Giai đoạn supervised sẽ thêm encoder multilingual dự đoán cả scope và identities.
+Xem [hướng dẫn chạy baseline](BASELINES.md) cho P0–P3, comment-only và output metrics.
 
 ## Bảng S: student và ablation chính
 
@@ -136,7 +118,7 @@ batch/sequence length. Bảo toàn comment và ghi tỷ lệ context truncation 
 
 ## Audit và ablation bổ sung
 
-Scope detector chỉ ưu tiên scope, không phải detector lỗi identity. Chọn 90 mẫu
+Thiết kế audit dùng out-of-fold scope để ưu tiên mẫu cần đọc. Chọn 90 mẫu
 ưu tiên (30/ngôn ngữ), 90 random phân tầng ngôn ngữ bằng seed cố định. Cho phép
 trùng hai nhóm: review một lần, giữ membership, báo số unique. Hai người đọc độc
 lập trước gold/model rồi phân xử. Unresolved khác confirmed error. Ghi agreement,
