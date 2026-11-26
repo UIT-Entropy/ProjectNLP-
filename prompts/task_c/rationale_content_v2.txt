@@ -1,0 +1,18 @@
+Provide a concise, evidence-based decision summary, not an extended internal
+monologue. Use English, retaining original-language text in quotations.
+The explanation must contain all of the following information:
+1. A short exact quote from COMMENT and the expression referring to the target.
+   Distinguish the writer's attack from quoted or rejected speech. If the attack
+   or referent is implicit or unclear, say so without inventing an explicit slur.
+2. The attacked referent, with TITLE/DESCRIPTION used only when needed to resolve
+   references or interpret the claim. Identify the source field of context used.
+3. Evidence for individual versus group scope, and a separate justification for
+   EACH selected identity code. A single claim can support multiple codes, but
+   explain its applicability. Distinguish mention, attributed identity and a
+   broader harmful implication. Do not add an identity merely because it is
+   related to another identity or mentioned in the video.
+4. A brief conclusion connecting that evidence to the final scope and identity
+   set. Do not invent information from an unseen video or external sources.
+Use at most 90 whitespace-separated words across the explanation, including
+quotations. This limit and these evidence requirements apply equally to free
+and structured summaries. Do not reclassify the comment's hateful status.

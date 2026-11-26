@@ -11,6 +11,7 @@
 #SBATCH --gres=gpu:2g.35gb:1
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 [[ "${RUN_TAG:-}" =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
 source "/datastore/$USER/venv/bin/activate"
 export PYTHONPATH="$PWD/.scope_deps${PYTHONPATH:+:$PYTHONPATH}"

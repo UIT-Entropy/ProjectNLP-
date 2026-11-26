@@ -14,7 +14,7 @@
 set -euo pipefail
 
 ROOT="${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$(pwd)}}"
-if [ ! -f "$ROOT/baseline/runtime.py" ] || [ ! -f "$ROOT/baseline_context/schema.py" ]; then
+if [ ! -f "$ROOT/src/baseline/runtime.py" ] || [ ! -f "$ROOT/src/baseline_context/schema.py" ]; then
   echo "[error] Submit from the project root containing both baseline packages." >&2
   exit 2
 fi
@@ -40,6 +40,7 @@ source "$VENV/bin/activate"
 export PYTHONUNBUFFERED=1
 export TOKENIZERS_PARALLELISM=false
 cd "$ROOT"
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 if [ -z "${RUN_TAG:-}" ] || [ ! -f "runs/$RUN_TAG/manifest.json" ]; then
   echo "[error] Missing prepared run manifest. Submit with: RUN_TAG=review_v2 bash scripts/submit_baselines.sh" >&2
   exit 2

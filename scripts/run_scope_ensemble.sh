@@ -13,6 +13,7 @@
 set -euo pipefail
 ROOT="${SLURM_SUBMIT_DIR:?Submit using scripts/submit_scope_ensemble.sh}"
 cd "$ROOT"
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 if [[ ! "${RUN_TAG:-}" =~ ^[A-Za-z0-9_-]+$ ]]; then
   echo "[error] Missing/invalid RUN_TAG" >&2; exit 2
 fi

@@ -1,0 +1,5 @@
+CONDITION: free
+Add exactly one explanation field: rationale.
+Write a single coherent paragraph covering all common explanation requirements.
+Do not use step headings or numbered sections. The full record has exactly:
+id, rationale, scope, identities, evidence, review_reason.

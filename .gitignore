@@ -41,6 +41,17 @@ baseline_context/outputs/*
 /TEACHER_ERROR_ANALYSIS.md
 
 # Local credentials (never commit)
+# Mirrored exclusions after source relocation; old artifact paths stay ignored.
+/src/baseline/outputs/*
+!/src/baseline/outputs/.gitkeep
+/src/baseline_context/outputs/*
+!/src/baseline_context/outputs/.gitkeep
+/src/data_curation/outputs/
+/src/data_curation/organizer_reply.txt
+/src/data_curation/decisions.json
+/src/data_curation/TASK_C_GUIDELINE_CALIBRATION.md
+/src/data_curation/GUIDELINE_AUDIT.md
+
 .env
 .env.*
 !.env.example

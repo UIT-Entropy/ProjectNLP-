@@ -11,6 +11,7 @@
 #SBATCH --error=logs/%x_%j.err
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from project root}"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 source /datastore/$USER/venv/bin/activate
 export PYTHONPATH="/datastore/$USER/projects/qwen_graph_builder/.scope_deps:$PWD${PYTHONPATH:+:$PYTHONPATH}"
 export HF_HOME="/datastore/$USER/models/huggingface"

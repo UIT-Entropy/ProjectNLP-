@@ -27,8 +27,8 @@ squeue -u "$USER"
 ```powershell
 cd "E:\qwen_graph_builder"
 Get-Location
-Get-ChildItem baseline, baseline_context, scripts, archive
-scp -i "$env:USERPROFILE\.ssh\id_ed25519" -r baseline baseline_context scripts docs README.md requirements.txt phuocnth@hpc.uit.edu.vn:/datastore/phuocnth/projects/qwen_graph_builder/
+Get-ChildItem src, prompts, scripts, archive
+scp -i "$env:USERPROFILE\.ssh\id_ed25519" -r src prompts scripts docs README.md requirements.txt phuocnth@hpc.uit.edu.vn:/datastore/phuocnth/projects/qwen_graph_builder/
 scp -i "$env:USERPROFILE\.ssh\id_ed25519" -r archive phuocnth@hpc.uit.edu.vn:/datastore/phuocnth/projects/qwen_graph_builder/
 ```
 
@@ -46,6 +46,7 @@ Nhập passphrase của SSH key nếu được hỏi. Khi thấy `phuocnth@login
 
 ```bash
 cd /datastore/$USER/projects/qwen_graph_builder
+source scripts/env.sh
 source /datastore/$USER/venv/bin/activate
 export HF_HOME="/datastore/$USER/models/huggingface"
 export HF_HUB_CACHE="$HF_HOME/hub"
@@ -155,4 +156,4 @@ RUN_TAG=review_v2 sbatch --array=4 scripts/run_baselines.sh
 
 Đây là lệnh resume chủ động, không phải bước bổ sung sau lần submit đầu. Kernel lock ngăn hai tác vụ cùng ghi một output. Khi prediction đã bắt đầu, pipeline giữ nguyên graph artifact của nó, resume prediction chưa ok; không tự sửa graph giữa chừng. Nếu muốn thay prompt/model/budget hoặc dựng lại graph, đồng bộ code khi không có job cũ đang chạy và tạo RUN_TAG mới bằng wrapper.
 
-Để debug từng bước, có thể gọi Python module tương ứng với arguments tường minh; đường chạy khuyến nghị cho thí nghiệm vẫn là submit_baselines.sh. Đọc [review logic và giới hạn](REVIEW_BASELINES.md), [baseline](../baseline/README.md), [context baseline](../baseline_context/README.md) và [quy định HPC](README_HPC_UIT_CODEX.md).
+Để debug từng bước, có thể gọi Python module tương ứng với arguments tường minh; đường chạy khuyến nghị cho thí nghiệm vẫn là submit_baselines.sh. Đọc [review logic và giới hạn](REVIEW_BASELINES.md), [baseline](../src/baseline/README.md), [context baseline](../src/baseline_context/README.md) và [quy định HPC](README_HPC_UIT_CODEX.md).

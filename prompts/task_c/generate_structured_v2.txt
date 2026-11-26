@@ -1,0 +1,11 @@
+CONDITION: structured
+Add exactly these three explanation fields:
+what_i_know: What do I know from the comment? Record the comment quote, attack
+cue and target expression. Keep contextual resolution for the next field.
+what_evidence_i_have: What evidence do I have? Resolve the attacked referent;
+identify the source of evidence for scope and for each selected identity.
+what_i_do: What do I do? Summarize the resulting label decision briefly.
+The 90-word limit applies to the THREE fields COMBINED, not to each field.
+The full record has exactly:
+id, what_i_know, what_evidence_i_have, what_i_do, scope, identities, evidence,
+review_reason.

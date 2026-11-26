@@ -57,7 +57,7 @@ Một video graph sai có thể ảnh hưởng nhiều comment dùng chung. Cầ
 
 ## Nhãn và phạm vi evaluation
 
-Đã đối chiếu scope `individual/group`, thứ tự identity codes, umbrella `lgbtqia+` và điều kiện `none` với [README chính thức StereoQueerEval](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027). Hai classifier dùng một file `baseline/labels.py`, không cắt chuỗi prompt của nhau. Vocabulary sinh từ schema, không lấy danh sách nhãn xuất hiện trong gold test.
+Đã đối chiếu scope `individual/group`, thứ tự identity codes, umbrella `lgbtqia+` và điều kiện `none` với [README chính thức StereoQueerEval](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027). Hai classifier dùng một file `src/baseline/labels.py`, không cắt chuỗi prompt của nhau. Vocabulary sinh từ schema, không lấy danh sách nhãn xuất hiện trong gold test.
 
 `none` chỉ phù hợp với comment không hateful trong bài toán gốc. Các subset hiện tại đã được kiểm tra hate-only, nên cấm none là nhất quán. Điều này không phải mô hình phát hiện hate hoàn chỉnh: đã biết hate và đã lọc stereotype=yes trước inference. Không được báo điểm target trên subset này như điểm trên toàn bộ dữ liệu gốc.
 

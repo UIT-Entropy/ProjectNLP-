@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # Local shell integration test. All sbatch/python/nvidia-smi calls are mocks.
 set -euo pipefail
+if ! command -v flock >/dev/null; then
+  echo 'SKIP: shell integration requires flock (run on Linux); no job was submitted.'
+  exit 77
+fi
 SOURCE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 TEST_ROOT="$(mktemp -d /tmp/qwen-slurm-test.XXXXXX)"
-mkdir -p "$TEST_ROOT/scripts" "$TEST_ROOT/baseline" "$TEST_ROOT/baseline_context" "$TEST_ROOT/bin" "$TEST_ROOT/venv/bin"
+mkdir -p "$TEST_ROOT/scripts" "$TEST_ROOT/src/baseline" "$TEST_ROOT/src/baseline_context" "$TEST_ROOT/bin" "$TEST_ROOT/venv/bin"
 cp "$SOURCE_ROOT/scripts/submit_baselines.sh" "$SOURCE_ROOT/scripts/run_baselines.sh" "$TEST_ROOT/scripts/"
-touch "$TEST_ROOT/baseline/runtime.py" "$TEST_ROOT/baseline_context/schema.py"
+touch "$TEST_ROOT/src/baseline/runtime.py" "$TEST_ROOT/src/baseline_context/schema.py"
 printf 'true\n' > "$TEST_ROOT/venv/bin/activate"
 cat > "$TEST_ROOT/bin/python" <<'MOCK'
 #!/usr/bin/env bash

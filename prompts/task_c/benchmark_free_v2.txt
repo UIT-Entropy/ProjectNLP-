@@ -1,0 +1,4 @@
+Write the explanation as a single paragraph without step headings. Then on the
+final line output exactly one JSON object with keys scope and identities.
+Scope is individual or group. Identities is a nonempty array of allowed codes
+without duplicates. No additional JSON keys or Markdown fences.

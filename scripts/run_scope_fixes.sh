@@ -12,6 +12,7 @@
 set -euo pipefail
 [[ -z "${SLURM_ARRAY_TASK_ID:-}" ]] || exit 2
 cd "${SLURM_SUBMIT_DIR:?}"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 [[ "${RUN_TAG:-}" =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
 source "/datastore/$USER/venv/bin/activate"
 export PYTHONPATH="$PWD/.scope_deps${PYTHONPATH:+:$PYTHONPATH}"

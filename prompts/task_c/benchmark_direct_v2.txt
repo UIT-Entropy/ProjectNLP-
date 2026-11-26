@@ -1,0 +1,3 @@
+Output exactly one JSON object with keys scope and identities, and nothing else.
+Scope is individual or group. Identities is a nonempty array of allowed codes
+without duplicates. No explanations, additional keys or Markdown fences.

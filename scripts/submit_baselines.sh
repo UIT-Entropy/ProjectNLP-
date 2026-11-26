@@ -3,6 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 source "${VENV_DIR:-/datastore/$USER/venv}/bin/activate"
 export PYTHONUNBUFFERED=1
 export RUN_TAG="${RUN_TAG:-review_v2}"

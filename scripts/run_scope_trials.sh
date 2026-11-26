@@ -12,6 +12,7 @@
 set -euo pipefail
 if [ -n "${SLURM_ARRAY_TASK_ID:-}" ]; then echo '[error] Job arrays are forbidden for this suite'; exit 2; fi
 cd "${SLURM_SUBMIT_DIR:?}"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 [[ "${RUN_TAG:-}" =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
 source "/datastore/$USER/venv/bin/activate"
 export PYTHONPATH="$PWD/.scope_deps${PYTHONPATH:+:$PYTHONPATH}"
